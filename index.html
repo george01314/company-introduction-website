@@ -1,0 +1,449 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Consulting | Professional Business Solutions</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2c5282;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 28px 0;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+      padding: 60px 0 48px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .hero .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 20px;
+    }
+
+    .feature-grid,
+    .stats-grid,
+    .service-grid,
+    .testimonials {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .small-card {
+      background: #eef2ff;
+      border-color: transparent;
+      padding: 20px;
+    }
+
+    .highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stats-grid .card {
+      text-align: center;
+      padding: 28px;
+    }
+
+    .stats-grid strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      margin-bottom: 16px;
+      max-width: 680px;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-card h3 {
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .testimonials {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonial {
+      background: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .testimonial p {
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font: inherit;
+      color: var(--text);
+    }
+
+    .contact-card textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 40px 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .about,
+      .testimonials,
+      .service-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .brand,
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero h2,
+      .section-heading {
+        font-size: 2rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Acme Consulting</h1>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#results">Results</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="highlight">Trusted advisory for modern enterprises</span>
+        <h2>Business strategy, operational excellence, and growth delivered with clarity.</h2>
+        <p>We partner with ambitious teams to simplify transformation, accelerate revenue, and build sustainable practices that scale. Your objectives become our mission.</p>
+        <div class="buttons">
+          <a href="#contact" class="btn btn-primary">Schedule a consultation</a>
+          <a href="#services" class="btn btn-secondary">Explore services</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card">
+          <p class="highlight">Key outcomes</p>
+          <div class="stats-grid">
+            <div>
+              <strong>3.8x</strong>
+              <span>Average ROI across client engagements</span>
+            </div>
+            <div>
+              <strong>120+</strong>
+              <span>Projects completed across industries</span>
+            </div>
+            <div>
+              <strong>98%</strong>
+              <span>Client satisfaction rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="small-card">
+          <h3>Our approach</h3>
+          <p>We combine thoughtful strategy, measurable execution, and collaborative change management to deliver work that impacts both people and performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <span class="section-title">What we do</span>
+      <h2 class="section-heading">Strategic solutions for every stage of business growth.</h2>
+      <div class="service-grid">
+        <article class="card service-card">
+          <p class="highlight">Strategy & planning</p>
+          <h3>Market research and business planning</h3>
+          <p>We develop insight-led strategies to align your vision, operations, and go-to-market priorities for stronger execution and faster results.</p>
+        </article>
+        <article class="card service-card">
+          <p class="highlight">Operational excellence</p>
+          <h3>Process optimization and performance</h3>
+          <p>We identify friction, streamline workflows, and build repeatable systems so your team can deliver with consistency and confidence.</p>
+        </article>
+        <article class="card service-card">
+          <p class="highlight">Digital transformation</p>
+          <h3>Technology enablement and innovation</h3>
+          <p>Our advisors help you adopt tools, modernize platforms, and turn digital initiatives into tangible business value.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="card">
+        <span class="section-title">About the company</span>
+        <h2 class="section-heading">A results-driven consultancy built around transparency and trust.</h2>
+        <p>Founded by experienced leaders from consulting, operations, and product teams, we help organizations simplify decision-making and accelerate meaningful change. Every engagement is tailored to your context, goals, and team strengths.</p>
+        <ul style="margin-top: 20px; color: var(--muted);">
+          <li>Deep domain expertise across technology, finance, and service industries</li>
+          <li>Collaborative client partnerships with hands-on support</li>
+          <li>Clear timelines, measurable milestones, and sustainable handoffs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="highlight">Leadership spotlight</p>
+        <h3>Chris Dawson, Founder & CEO</h3>
+        <p>Chris has led global transformation programs for organizations ranging from startups to Fortune 500 firms. He brings a pragmatic, people-first perspective to every project.</p>
+      </div>
+    </section>
+
+    <section id="results" style="padding-top: 40px;">
+      <span class="section-title">Client impact</span>
+      <h2 class="section-heading">Proven results that strengthen teams and fuel growth.</h2>
+      <div class="testimonials">
+        <article class="testimonial">
+          <p>"Working with Acme Consulting helped us streamline our sales operations and improve close rates by over 30%. The team was responsive, thoughtful, and truly invested in our success."</p>
+          <div class="testimonial-footer">
+            <div class="avatar">AC</div>
+            <div>
+              <strong>Anna Carter</strong>
+              <div style="color: var(--muted);">VP of Sales, BrightWorks</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial">
+          <p>"Their transformation playbook gave us a clear path forward, and the implementation support made adoption smooth. Our internal teams are more aligned than ever."</p>
+          <div class="testimonial-footer">
+            <div class="avatar">MD</div>
+            <div>
+              <strong>Marcus Diaz</strong>
+              <div style="color: var(--muted);">COO, Meridian Health</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" style="padding: 60px 0 40px;">
+      <span class="section-title">Let's connect</span>
+      <h2 class="section-heading">Tell us about your priorities and we’ll help you find the right next step.</h2>
+      <div class="contact-card card">
+        <input type="text" placeholder="Your name" aria-label="Your name" />
+        <input type="email" placeholder="Email address" aria-label="Email address" />
+        <input type="text" placeholder="Company or industry" aria-label="Company or industry" />
+        <textarea placeholder="How can we help?" aria-label="How can we help?"></textarea>
+        <a href="#" class="btn btn-primary" style="display: inline-block; width: fit-content;">Send message</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Acme Consulting. Designed for modern leaders who want measurable outcomes and sustainable growth.</p>
+    </footer>
+  </div>
+</body>
+</html>
